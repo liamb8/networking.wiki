@@ -41,12 +41,13 @@ Setting up a Small Enterprise Network with VLANs, DHCP, DNS. Using Single Distri
 
 ## **Lab 5-1**
 ### **Setting up NAT**  
-`R1(config)#interface fastEthernet 0/0`  
-`R1(config-if)#ip nat inside`  
-`R1(config-if)#exit`  
-`R1(config)#interface serial 0/0/0`  
-`R1(config-if)#ip nat outside`  
-`R1(config-if)#exit`  
+`interface fastEthernet 0/0`  
+`ip nat inside`  
+`exit`  
+`interface serial 0/0/0`  
+`ip nat outside`  
+`exit`  
+`ip nat inside source static 10.0.0.2 50.0.0.1`
 
 ## **Lab 5-2**
 ### **NAT PAT**
