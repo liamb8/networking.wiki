@@ -39,4 +39,32 @@ Setting up a Small Enterprise Network with VLANs, DHCP, DNS. Using Single Distri
 ![](https://i.imgur.com/JIiICUd.png)
 ![](https://i.imgur.com/kwj4zEb.png)
 
+## **Lab 5-1**
+### **Setting up NAT**  
+`R1(config)#interface fastEthernet 0/0`  
+`R1(config-if)#ip nat inside`  
+`R1(config-if)#exit`  
+`R1(config)#interface serial 0/0/0`  
+`R1(config-if)#ip nat outside`  
+`R1(config-if)#exit`  
+
+## **Lab 5-2**
+### **NAT PAT**
+Configure the Inside and Outside interfaces. Follow the Lab 5-1 Setting up NAT to configure the inside and outsides interfaces. 
+  
+Creates an address pool called test for the 192.168 clients and only has one IP address in the table (30.0.0.120).
+`ip nat pool test 30.0.0.120 30.0.0.120 netmask 255.0.0.0`  
+
+Creates an access list which defines what internal IP's can use the Public IP pool defined as test
+`access-list 1 permit 192.168.0.0 0.0.0.255`  
+
+Assigns a pool and access rule to the inside NAT interface. It allows the 192.168 IP addresses to be translated to the PAT IP from the pool test when it goes from the inside NAT interface to the outside NAT interface. Having overload lets an IP be used by many clients (up to 64,000). 
+`ip nat inside source list 1 pool test overload`  
+
+### **Editing Protocol Filter in Simulation Mode**
+Click Simulation (Right Side of Screen) --> Edit Filters
+
+![](https://imgur.com/2WrFNxu.png)
+
+ Assign pool and access rule to interface with nat statement - basically saying that access-list 1 (192.168 addresses) can be translated to the PAT IP' from pool "test" when going from the "inside" to "outside". Overload states that the IP can be used by many (up to 64,000) clients.
 
