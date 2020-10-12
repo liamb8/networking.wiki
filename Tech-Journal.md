@@ -50,15 +50,15 @@ Setting up a Small Enterprise Network with VLANs, DHCP, DNS. Using Single Distri
 
 ## **Lab 5-2**
 ### **NAT PAT**
-Configure the Inside and Outside interfaces. Follow the Lab 5-1 Setting up NAT to configure the inside and outsides interfaces. 
+Configure the Inside and Outside interfaces. Follow the Lab 5-1 Setting up NAT to configure the inside and outsides interfaces.   
   
-Creates an address pool called test for the 192.168 clients and only has one IP address in the table (30.0.0.120).
+Creates an address pool called test for the 192.168 clients and only has one IP address in the table (30.0.0.120).  
 `ip nat pool test 30.0.0.120 30.0.0.120 netmask 255.0.0.0`  
 
-Creates an access list which defines what internal IP's can use the Public IP pool defined as test
+Creates an access list which defines what internal IP's can use the Public IP pool defined as test  
 `access-list 1 permit 192.168.0.0 0.0.0.255`  
 
-Assigns a pool and access rule to the inside NAT interface. It allows the 192.168 IP addresses to be translated to the PAT IP from the pool test when it goes from the inside NAT interface to the outside NAT interface. Having overload lets an IP be used by many clients (up to 64,000). 
+Assigns a pool and access rule to the inside NAT interface. It allows the 192.168 IP addresses to be translated to the PAT IP from the pool test when it goes from the inside NAT interface to the outside NAT interface. Having overload lets an IP be used by many clients (up to 64,000).   
 `ip nat inside source list 1 pool test overload`  
 
 ### **Editing Protocol Filter in Simulation Mode**
