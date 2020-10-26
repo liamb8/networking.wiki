@@ -69,10 +69,10 @@ Click Simulation (Right Side of Screen) --> Edit Filters
 
  Assign pool and access rule to interface with nat statement - basically saying that access-list 1 (192.168 addresses) can be translated to the PAT IP' from pool "test" when going from the "inside" to "outside". Overload states that the IP can be used by many (up to 64,000) clients.
 
-## **Lab 7-1**
-### **Configuring OSPF**
-`router ospf 10 (id must be the same for every rotuer)`
-`network 172.16.0.2 0.0.0.255 area 0` (network directly connected networks to the router interfaces)
+## **Lab 7-1**  
+### **Configuring OSPF**  
+`router ospf 10 (id must be the same for every rotuer)`  
+`network 172.16.0.2 0.0.0.255 area 0` (network directly connected networks to the router interfaces)  
 
 ## **Lab 8-2**  
 ### **Configuring BGP**  
